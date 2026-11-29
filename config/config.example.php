@@ -24,4 +24,7 @@ return [
     // Vacío = carpeta temporal del sistema (sirve en XAMPP y en Fedora).
     // Ver docs/despliegue.md, sección 7.2.
     'vita_limite_carpeta' => '',
+
+    // Fedora con el recolector: /var/lib/vida-sana-monitor/metricas.json
+    'monitor_archivo' => '',
 ];

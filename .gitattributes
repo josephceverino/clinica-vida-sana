@@ -1,3 +1,5 @@
 # Los scripts de Linux deben tener saltos de línea LF (no CRLF de Windows),
 # si no, bash falla en el servidor Fedora.
 *.sh text eol=lf
+infra/monitor/*.service text eol=lf
+infra/monitor/*.timer text eol=lf

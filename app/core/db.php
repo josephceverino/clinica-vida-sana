@@ -9,7 +9,7 @@ require_once __DIR__ . '/errores.php';
 /**
  * Devuelve la conexión PDO. Se crea una sola vez y se reutiliza.
  */
-function db(): PDO
+function db(bool $propagar_error = false): PDO
 {
     static $pdo = null;
 
@@ -24,7 +24,7 @@ function db(): PDO
          . ';charset=' . $datos['charset'];
 
     try {
-        $pdo = new PDO($dsn, $datos['usuario'], $datos['password'], [
+        $conexion = new PDO($dsn, $datos['usuario'], $datos['password'], [
             // Si algo falla, PDO lanza una excepción (así no pasa desapercibido).
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             // Los resultados vienen como arreglo con nombre de columna.
@@ -35,8 +35,12 @@ function db(): PDO
 
         // La base también trabaja en hora de Perú (UTC-5, sin horario de
         // verano). Así CURDATE() y NOW() coinciden con date() de PHP.
-        $pdo->exec("SET time_zone = '-05:00'");
+        $conexion->exec("SET time_zone = '-05:00'");
+        $pdo = $conexion;
     } catch (PDOException $error) {
+        if ($propagar_error) {
+            throw $error;
+        }
         // El detalle solo se ve en desarrollo (regla 9).
         if (config('debug', false)) {
             http_response_code(500);

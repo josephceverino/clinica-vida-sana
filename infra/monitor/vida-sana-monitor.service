@@ -1,0 +1,22 @@
+[Unit]
+Description=Recolectar métricas de Vida Sana Monitor
+
+[Service]
+Type=oneshot
+User=vida-sana-monitor
+Group=vida-sana-metricas
+SupplementaryGroups=vida-sana-respaldo
+ExecStart=/usr/local/libexec/vida-sana-monitor/recolectar.sh
+TimeoutStartSec=13s
+UMask=0027
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+ReadWritePaths=/var/lib/vida-sana-monitor
