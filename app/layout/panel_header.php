@@ -41,6 +41,7 @@ $menu_panel = [
             'usuarios.php'  => ['Usuarios',  ['admin'], 'i-personas'],
             'horarios.php'  => ['Horarios',  ['admin'], 'i-calendario'],
             'auditoria.php' => ['Auditoría', ['admin'], 'i-documento'],
+            'monitor.php'   => ['Vida Sana Monitor', ['admin'], 'i-resumen'],
         ],
     ],
 ];

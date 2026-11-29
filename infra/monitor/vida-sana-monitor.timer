@@ -1,0 +1,11 @@
+[Unit]
+Description=Actualizar métricas de Vida Sana Monitor cada 15 segundos
+
+[Timer]
+OnActiveSec=1s
+OnUnitActiveSec=15s
+AccuracySec=1s
+Unit=vida-sana-monitor.service
+
+[Install]
+WantedBy=timers.target

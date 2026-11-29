@@ -344,6 +344,10 @@ El cliente Windows tiene que saber que `www.clinica.lan` es `192.168.10.1`. Hay 
 
 ---
 
+## 9. Vida Sana Monitor
+
+El módulo de infraestructura requiere instalar por separado su recolector en Fedora y activar la lectura en la configuración local de PHP. Consulta [Vida Sana Monitor](monitor.md).
+
 ## Si algo falla
 
 | Síntoma | Dónde mirar |

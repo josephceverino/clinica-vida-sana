@@ -103,24 +103,34 @@ function iniciar_login(array $fila): void
  */
 function requerir_login(): void
 {
+    if (!validar_sesion_actual()) {
+        redirigir('/login.php');
+    }
+}
+
+/**
+ * Revalida la sesión. Los endpoints pueden gestionar el fallo de conexión.
+ */
+function validar_sesion_actual(bool $propagar_error_db = false): bool
+{
     // Las páginas llaman a requerir_login() y luego a requerir_rol(), que
     // también lo llama. "static" recuerda el valor entre llamadas: así la
     // comprobación en la base se hace una sola vez por página.
     static $ya_comprobado = false;
     if ($ya_comprobado) {
-        return;
+        return true;
     }
 
     $actual = usuario_actual();
 
     if ($actual === null) {
-        redirigir('/login.php');
+        return false;
     }
 
     // Volvemos a mirar en la base de datos: si un admin desactivó la cuenta,
     // le cambió el rol o admisión la verificó mientras la sesión estaba
     // abierta, el cambio se aplica desde la siguiente página.
-    $consulta = db()->prepare(
+    $consulta = db($propagar_error_db)->prepare(
         'SELECT activo, rol, verificado, paciente_id, password_hash
          FROM usuarios WHERE id = ?'
     );
@@ -129,7 +139,7 @@ function requerir_login(): void
 
     if ($fila === false || (int) $fila['activo'] !== 1) {
         cerrar_sesion();
-        redirigir('/login.php');
+        return false;
     }
 
     // Si la contraseña cambió desde que se abrió esta sesión (por ejemplo,
@@ -146,7 +156,7 @@ function requerir_login(): void
 
     if (!hash_equals($huella, (string) $actual['huella'])) {
         cerrar_sesion();
-        redirigir('/login.php');
+        return false;
     }
 
     $_SESSION['usuario']['rol'] = $fila['rol'];
@@ -156,6 +166,7 @@ function requerir_login(): void
         : (int) $fila['paciente_id'];
 
     $ya_comprobado = true;
+    return true;
 }
 
 /**

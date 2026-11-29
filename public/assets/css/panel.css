@@ -1,5 +1,120 @@
 /* Estilos del panel (zona privada). Usa las variables de base.css. */
 
+/* Vida Sana Monitor */
+.monitor {
+    display: grid;
+    gap: 1rem;
+    color: var(--panel-texto);
+}
+
+.monitor-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: .75rem 1.5rem;
+}
+
+.monitor-cabecera h1 {
+    margin: 0;
+}
+
+.monitor p {
+    margin: .35rem 0 0;
+}
+
+.monitor-detalle,
+.monitor-cabecera p {
+    color: var(--panel-texto-suave);
+}
+
+.monitor-actualizacion {
+    padding: .65rem .85rem;
+    border: 1px solid var(--panel-borde);
+    border-radius: var(--panel-radio);
+    background: var(--panel-superficie);
+    font-size: .9rem;
+}
+
+.monitor-actualizacion [role="status"] {
+    color: var(--panel-texto);
+    font-weight: 700;
+}
+
+.monitor-recursos,
+.monitor-secciones,
+.monitor-secundarias {
+    display: grid;
+    gap: 1rem;
+}
+
+.monitor-recursos {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.monitor-secciones {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    align-items: start;
+}
+
+.monitor-tarjeta {
+    min-width: 0;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--panel-borde);
+    border-radius: var(--panel-radio);
+    background: var(--panel-superficie);
+    box-shadow: var(--panel-sombra);
+}
+
+.monitor-tarjeta h2 {
+    margin: 0 0 .5rem;
+    font-size: 1.05rem;
+}
+
+.monitor-tarjeta h3 {
+    margin: 1rem 0 .25rem;
+    font-size: .9rem;
+}
+
+.monitor-valor {
+    font-size: clamp(1.1rem, 2vw, 1.65rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.monitor meter {
+    width: 100%;
+    height: .8rem;
+    margin-top: .5rem;
+    accent-color: var(--panel-acento);
+}
+
+.monitor-lista {
+    margin: 0;
+    font-size: .9rem;
+}
+
+.monitor-lista div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .25rem 1rem;
+    padding: .45rem 0;
+    border-bottom: 1px solid var(--panel-borde);
+    overflow-wrap: anywhere;
+}
+
+.monitor-lista dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--panel-texto-suave);
+}
+
+.monitor-lista dd:is([data-estado="activo"], [data-estado="esperando"], [data-estado="ok"]) {
+    color: var(--panel-acento-texto);
+}
+
 /* ---------- Rediseño 2.0: variables del panel ----------
    Colores y medidas del diseño aprobado (Figma, "Panel administrativo").
    Solo se cargan en las páginas del panel, así que no cambian el sitio
