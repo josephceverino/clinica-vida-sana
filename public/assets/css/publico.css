@@ -1085,28 +1085,36 @@ body.publico {
     color: var(--pub-suave);
 }
 
-.pub-contacto-mapa-marco {
-    display: block;
-    width: 100%;
-    height: clamp(15rem, 31vw, 25rem);
-    border: 0;
+.pub-contacto-mapa-figura {
+    margin: 0;
     border-block: 1px solid var(--pub-borde);
     background: var(--pub-tinte);
 }
 
-.pub-mapa-documento,
-.pub-mapa-documento body,
-.pub-mapa-documento iframe {
+.pub-contacto-mapa-imagen {
     display: block;
     width: 100%;
-    height: 100%;
-    margin: 0;
-    border: 0;
+    height: auto;
 }
 
-.pub-contacto-mapa-marco:focus-visible {
-    outline: 3px solid var(--pub-enlace);
-    outline-offset: -3px;
+.pub-contacto-mapa-oscuro,
+:root[data-tema="oscuro"] .pub-contacto-mapa-claro {
+    display: none;
+}
+
+:root[data-tema="oscuro"] .pub-contacto-mapa-oscuro {
+    display: block;
+}
+
+.pub-contacto-mapa-figura figcaption {
+    padding: .5rem clamp(1rem, 2.5vw, 1.65rem);
+    color: var(--pub-suave);
+    font-size: .85rem;
+}
+
+.pub-contacto-mapa-figura figcaption a {
+    color: var(--pub-enlace);
+    text-decoration: underline;
 }
 
 .pub-contacto-mapa-texto .pub-enlace-flecha {
