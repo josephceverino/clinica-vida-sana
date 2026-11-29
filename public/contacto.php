@@ -31,11 +31,21 @@ require __DIR__ . '/../app/layout/publico_header.php';
                 <p>Esta referencia pública no es una sede de Clínica Vida Sana.</p>
             <?php endif; ?>
         </div>
-        <iframe class="pub-contacto-mapa-marco" src="<?= e(url('/assets/mapas/ubicacion.php')) ?>"
-                title="<?= e('Mapa interactivo: ' . $ubicacion['nombre']) ?>" loading="lazy"></iframe>
+        <figure class="pub-contacto-mapa-figura">
+            <?php $descripcion_mapa = 'Mapa de referencia del Palacio Municipal en el jirón Los Amautas, cerca de la avenida Gran Chimú.'; ?>
+            <img class="pub-contacto-mapa-imagen pub-contacto-mapa-claro"
+                 src="<?= e(recurso('/assets/mapas/palacio-municipal-claro.png')) ?>"
+                 width="1000" height="650" alt="<?= e($descripcion_mapa) ?>">
+            <img class="pub-contacto-mapa-imagen pub-contacto-mapa-oscuro"
+                 src="<?= e(recurso('/assets/mapas/palacio-municipal-oscuro.png')) ?>"
+                 width="1000" height="650" alt="<?= e($descripcion_mapa) ?>">
+            <figcaption>
+                © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> · Datos ODbL
+            </figcaption>
+        </figure>
         <div class="pub-contacto-mapa-texto">
             <a class="pub-enlace-flecha" href="<?= e($ubicacion['enlace']) ?>">
-                Abrir mapa externo <span aria-hidden="true">&rarr;</span>
+                Abrir en OpenStreetMap <span aria-hidden="true">&rarr;</span>
             </a>
         </div>
     </section>
